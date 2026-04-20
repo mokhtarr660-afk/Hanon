@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى هنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --vintage-bg: #d7c9aa;
+            --dark-brown: #3e2723;
+            --paper-color: #fdfaf3;
+            --gold-accent: #a67c00;
+        }
+
+        body {
+            background-color: var(--vintage-bg);
+            background-image: radial-gradient(#c4b594 0.5px, transparent 0.5px);
+            background-size: 10px 10px;
+            color: var(--dark-brown);
+            font-family: 'Amiri', serif;
+            margin: 0; padding: 0;
+            overflow-x: hidden;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 15px double var(--dark-brown);
+            margin: 10px;
+            box-sizing: border-box;
+            background: rgba(215, 201, 170, 0.6);
+        }
+
+        h1 { font-size: 4.5rem; margin-bottom: 0; }
+        .sub-title { font-size: 1.5rem; font-style: italic; opacity: 0.8; }
+
+        .container { max-width: 1000px; margin: auto; padding: 40px 20px; }
+        .section-title { text-align: center; font-size: 2.8rem; border-bottom: 2px solid var(--dark-brown); margin: 60px 0; }
+
+        /* جناح الصور */
+        .museum-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .photo-frame {
+            background: var(--paper-color);
+            padding: 15px 15px 45px 15px;
+            box-shadow: 8px 8px 20px rgba(0,0,0,0.15);
+            border: 1px solid #c4b594;
+            transition: 0.3s;
+        }
+
+        .photo-frame:hover { transform: scale(1.02); }
+        
+        .actual-image {
+            width: 100%;
+            height: 350px;
+            background: #bcae91;
+            object-fit: cover;
+            border: 1px solid #5d4037;
+        }
+
+        .photo-caption { text-align: center; margin-top: 15px; font-size: 1.2rem; font-style: italic; }
+
+        /* ركن المظاريف */
+        .envelope-container { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 50px; }
+        
+        .envelope-box {
+            width: 180px; height: 120px;
+            background: #c4b594;
+            border: 2px solid var(--dark-brown);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-weight: bold; position: relative;
+            transition: 0.4s;
+        }
+
+        .envelope-box:hover { transform: translateY(-10px); background: var(--dark-brown); color: var(--vintage-bg); }
+
+        /* زرار الراديو الجديد */
+        .radio-link-container {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px;
+            border-top: 2px dashed var(--dark-brown);
+        }
+
+        .radio-btn {
+            display: inline-block;
+            background: var(--dark-brown);
+            color: var(--paper-color);
+            padding: 15px 40px;
+            font-size: 1.8rem;
+            text-decoration: none;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+            border: 2px solid var(--gold-accent);
+        }
+
+        .radio-btn:hover {
+            background: var(--gold-accent);
+            color: var(--dark-brown);
+            transform: scale(1.1);
+        }
+
+        /* نافذة الرسالة (المودال) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 100;
+            justify-content: center; align-items: center;
+        }
+
+        .letter-content {
+            background: var(--paper-color);
+            width: 80%; max-width: 500px;
+            padding: 40px;
+            border-radius: 5px;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            border: 2px solid var(--gold-accent);
+            text-align: center;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .close-btn { position: absolute; top: 10px; right: 15px; cursor: pointer; font-size: 1.5rem; color: var(--dark-brown); }
+
+        footer { text-align: center; padding: 40px; background: var(--dark-brown); color: var(--vintage-bg); margin-top: 80px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>إلى هنا..</h1>
+        <div class="sub-title">"حين تعجز الدروب عن اللقاء، تصنع الأبجدية وطناً."</div>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">متحف الذكريات الساكنة</h2>
+        
+        <div class="museum-grid">
+            <div class="photo-frame" style="transform: rotate(-2deg);">
+                <img src="https://i.pinimg.com/1200x/24/63/c2/2463c268cfed51c18cc1af1941f8f161.jpg" class="actual-image" alt="Image 1">
+                <div class="photo-caption">"كانت ملامحكِ هي الأمان الذي أبحث عنه."</div>
+            </div>
+
+            <div class="photo-frame" style="transform: rotate(1deg);">
+                <img src="https://i.pinimg.com/736x/48/5d/a6/485da6d4a693c041ca958486551a6a81.jpg" class="actual-image" alt="Image 2">
+                <div class="photo-caption">"في سكون الليل، يرتد صدى صوتكِ في قلبي."</div>
+            </div>
+
+            <div class="photo-frame" style="transform: rotate(-1deg);">
+                <img src="https://i.pinimg.com/1200x/f5/dd/2e/f5dd2e3306f575f4255d0496c62cd257.jpg" class="actual-image" alt="Image 3">
+                <div class="photo-caption">"وعدٌ قطعناهُ، أن نظلَّ روحاً واحدةً وإن نأت الأجساد."</div>
+            </div>
+
+            <div class="photo-frame" style="transform: rotate(2deg);">
+                <img src="https://i.pinimg.com/736x/0b/f0/d6/0bf0d6c1a391720c255125db7a65555e.jpg" class="actual-image" alt="Image 4">
+                <div class="photo-caption">"عن كل ابتسامةٍ سرقتها منكِ الأيام، أنا هنا لأعيدها."</div>
+            </div>
+
+            <div class="photo-frame" style="transform: rotate(-1.5deg);">
+                <img src="https://i.pinimg.com/1200x/c8/84/6a/c8846a9d20ff1c899866891b7061297e.jpg" class="actual-image" alt="Image 5">
+                <div class="photo-caption">"في صمتنا حكايات لا يفهمها إلا قلبان تعاهدا على الوفاء."</div>
+            </div>
+
+            <div class="photo-frame" style="transform: rotate(1.5deg);">
+                <img src="https://i.pinimg.com/736x/ad/97/90/ad97904191cde66fe1412add6c9ebd84.jpg" class="actual-image" alt="Image 6">
+                <div class="photo-caption">"خلف كل نظرة.. وعدٌ بالبقاء مهما طالت المسافات."</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">رسائل لم يقرأها البريد</h2>
+        <div class="envelope-container">
+            <div class="envelope-box" onclick="openLetter(1)">الرسالة الأولى</div>
+            <div class="envelope-box" onclick="openLetter(2)">الرسالة الثانية</div>
+            <div class="envelope-box" onclick="openLetter(3)">الرسالة الثالثة</div>
+        </div>
+
+        <div class="radio-link-container">
+            <p style="font-size: 1.4rem; font-style: italic;">"الآن.. دعينا ننتقل إلى أثير ذكرياتنا"</p>
+            <a href="radio.html" class="radio-btn">📻 راديو هنا</a>
+        </div>
+    </div>
+
+    <div id="letterModal" class="modal">
+        <div class="letter-content">
+            <span class="close-btn" onclick="closeLetter()">&times;</span>
+            <p id="letterText" style="font-size: 1.4rem; line-height: 2;"></p>
+        </div>
+    </div>
+
+    <footer>صُنع بكل إخلاص لـ هنا | يوسف مختار</footer>
+
+    <script>
+        const letters = {
+            1: "إلى التي استوطنت القلب برغم المسافات.. اعلمي أن غياب الهدية المادية ما هو إلا رغبةٌ في إهدائكِ شيئاً لا يفنى بمرور الزمن. هذا المكان صممتهُ ليكون ملجأنا حين تضيقُ بنا سبل اللقاء، فتقبلي مني هذا العالم الصغير.",
+            2: "مهما تعالت الجدران واختلفت الظروف، ومهما كانت العوائق التي تضعها لنا الأيام، يظلُّ إيماني بما بيننا أقوى من كل شيء. حوارات الأهل والقيود الاجتماعية ما هي إلا اختبارٌ لثباتنا، وأنا على العهد باقٍ.",
+            3: "كل عامٍ وأنتِ تسكنين بستان العمر بجمالكِ. أرجو أن تكون سنتكِ القادمة مليئةً بالسكينة، وأن نكون فيها أقرب مما نحن عليه الآن. تذكري دوماً أن هناك من يحارب الصعاب من أجلكِ."
+        };
+
+        function openLetter(num) {
+            document.getElementById('letterText').innerText = letters[num];
+            document.getElementById('letterModal').style.display = 'flex';
+        }
+
+        function closeLetter() {
+            document.getElementById('letterModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

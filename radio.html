@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>راديو هنا - Classic Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            overflow: hidden;
+        }
+
+        /* أزرار التنقل العلوي - تمت الإضافة هنا فقط */
+        .nav-container {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            position: absolute;
+            top: 0;
+            z-index: 10;
+        }
+        .nav-btn {
+            background: #c5a059;
+            color: #3e2723;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px #8a6d3b;
+        }
+
+        /* جسم الراديو الخشبي */
+        .radio-case {
+            width: 450px;
+            background: #5d4037;
+            border-radius: 40px 40px 10px 10px;
+            padding: 25px;
+            box-shadow: 0 25px 0 #3e2723, 0 40px 60px rgba(0,0,0,0.8);
+            border: 8px solid #4e342e;
+            position: relative;
+        }
+
+        .speaker-grill {
+            background: repeating-linear-gradient(90deg, #3e2723, #3e2723 2px, #4e342e 2px, #4e342e 4px);
+            height: 100px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 3px solid #2b1d1a;
+        }
+
+        .tuning-screen {
+            background: #8c9070;
+            height: 70px;
+            border: 5px solid #2b1d1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 30px;
+            position: relative;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
+        }
+
+        #freq-display {
+            color: #1a1a1a;
+            font-family: 'Amiri', serif;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .control-panel {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 25px;
+            background: rgba(0,0,0,0.25);
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .knob {
+            width: 55px;
+            height: 55px;
+            background: radial-gradient(circle, #666, #111);
+            border: 3px solid #c5a059;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #000;
+        }
+
+        .station-btns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .s-btn {
+            background: #2b1d1a;
+            color: #c5a059;
+            border: 1px solid #c5a059;
+            padding: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .s-btn:hover { background: #c5a059; color: #1a1a1a; }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 100;
+        }
+        .modal {
+            background: #fdfaf3;
+            border: 5px solid #c5a059;
+            padding: 25px;
+            width: 80%;
+            max-width: 350px;
+            text-align: center;
+            box-shadow: 0 0 30px #000;
+            position: absolute;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+        }
+
+        .welcome-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #1a1a1a;
+            color: #c5a059;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            text-align: center;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="welcome" class="welcome-screen">
+        <h1 style="font-family: 'Amiri';">إذاعة هنا..</h1>
+        <p>راديو </p>
+        <p style="font-size: 0.8rem; margin-top: 20px;">جاري تسخين الصمامات وتجهيز الأثير...</p>
+    </div>
+
+    <div class="nav-container">
+        <a href="index.html" class="nav-btn">← المتحف</a>
+        <a href="map.html" class="nav-btn">الخريطة →</a>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="radio-case">
+        <div class="speaker-grill"></div>
+        
+        <div class="tuning-screen">
+            <div id="freq-display">مرحباً بكِ يا هنا.. <br> ابحثي عن التردد المناسب.</div>
+        </div>
+
+        <div class="control-panel">
+            <div style="text-align: center;">
+                <a href="radio_player.html" style="text-decoration: none;">
+                    <div class="knob"></div>
+                    <span style="color:#c5a059; font-size: 0.6rem; display: block; margin-top: 5px;">تشغيل الأغنية</span>
+                </a>
+            </div>
+            
+            <div class="station-btns">
+                <button class="s-btn" onclick="tune(1)">88.5</button>
+                <button class="s-btn" onclick="tune(2)">92.0</button>
+                <button class="s-btn" onclick="tune(3)">100.1</button>
+                <button class="s-btn" onclick="tune(4)">104.7</button>
+                <button class="s-btn" onclick="tune(5)">107.4</button>
+                <button class="s-btn" onclick="tune(6)">108.0</button>
+            </div>
+
+            <div style="text-align: center;">
+                <div class="knob"></div>
+                <span style="color:#c5a059; font-size: 0.6rem;">موجة قصيرة</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="overlay" class="modal-overlay">
+        <div class="modal">
+            <h3 id="m-title" style="color:#3e2723; border-bottom: 2px solid #c5a059;"></h3>
+            <p id="m-text" style="font-family: 'Amiri'; line-height: 1.8; color:#333;"></p>
+            <button onclick="closeM()" style="background:#3e2723; color:#fff; border:none; padding:10px 20px; cursor:pointer; font-weight:bold;">إغلاق البث</button>
+        </div>
+    </div>
+
+    <script>
+        setTimeout(() => {
+            document.getElementById('welcome').style.transition = "opacity 1s";
+            document.getElementById('welcome').style.opacity = "0";
+            setTimeout(() => document.getElementById('welcome').style.display = "none", 1000);
+        }, 3000);
+
+        const data = {
+            1: ["صوت الطمأنينة", "يا هنا، اعلمي أن وجودكِ في حياتي هو السكينة التي أبحث عنها وسط ضجيج العالم."],
+            2: ["موجة الحنين", "كلما اشتد الحنين، أتذكر ضحكتكِ التي تخترق جدران المسافات وتستقر في قلبي."],
+            3: ["أثير الوفاء", "الوفاء ليس مجرد كلمة، بل هو عهدٌ قطعتُه على نفسي بأن أكون لكِ وطناً لا يغيب."],
+            4: ["نبض الصدق", "صدق المشاعر هو ما يربطنا، وما كُتب في هذا الموقع ليس إلا جزءاً يسيراً مما أكنّه لكِ."],
+            5: ["همس الليالي", "في سكون الليل، تخرج الكلمات التي عجزنا عن قولها لتخبركِ أنكِ دائماً في دعائي."],
+            6: ["بث الخلود", "ستبقى حكايتنا خالدة، لا تمحوها الأيام ولا تضعفها القيود، طالما كان الإخلاص شعارنا."]
+        };
+
+        function tune(id) {
+            document.getElementById('freq-display').innerText = "جاري التقاط الإشارة...";
+            document.querySelector('.radio-case').style.animation = "shake 0.2s 3";
+            setTimeout(() => {
+                document.querySelector('.radio-case').style.animation = "";
+                document.getElementById('m-title').innerText = data[id][0];
+                document.getElementById('m-text').innerText = data[id][1];
+                document.getElementById('overlay').style.display = 'block';
+            }, 800);
+        }
+
+        function closeM() { 
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('freq-display').innerHTML = "استمرّي في البحث.. <br> هناك رسائل أخرى.";
+        }
+    </script>
+
+    <style>
+        @keyframes shake {
+            0% { transform: translate(1px, 1px); }
+            50% { transform: translate(-1px, -2px); }
+            100% { transform: translate(1px, 1px); }
+        }
+    </style>
+</body>
+</html>

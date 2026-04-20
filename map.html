@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>خريطة الوعود | هنا ويوسف</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink-color: #3e2723;
+            --accent: #a67c00;
+            --paper-light: #fdfaf3;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            margin: 0;
+            font-family: 'Amiri', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* أزرار التنقل */
+        .nav-container {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 100;
+        }
+        .nav-btn {
+            background: var(--accent);
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-family: 'Cairo';
+            font-size: 0.9rem;
+            box-shadow: 0 4px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+        .nav-btn:hover { transform: scale(1.05); background: var(--paper-light); color: var(--ink-color); }
+
+        /* حاوية الخريطة */
+        .map-container {
+            width: 95%;
+            max-width: 900px;
+            height: 600px;
+            position: relative;
+            background-color: #e4d5b7;
+            border: 12px double var(--ink-color);
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            border-radius: 10px;
+        }
+
+        .map-background {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://i.pinimg.com/1200x/41/50/ca/4150cad10e14873455e44ea5a397c031.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+            z-index: 1;
+        }
+
+        .map-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h1 { font-size: 3rem; margin: 10px 0; color: var(--ink-color); text-shadow: 1px 1px 2px white; }
+
+        .map-point {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            background: var(--ink-color);
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 15px rgba(0,0,0,0.4);
+            transition: 0.4s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--paper-light);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .map-point:hover { transform: scale(1.4) rotate(360deg); background: var(--accent); }
+
+        #p1 { top: 25%; left: 15%; }
+        #p2 { top: 40%; right: 20%; }
+        #p3 { bottom: 30%; left: 30%; }
+        #p4 { top: 15%; right: 40%; }
+        #p5 { bottom: 15%; right: 15%; }
+        #p6 { top: 60%; left: 10%; }
+
+        .promise-box {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: var(--paper-light);
+            border: 4px solid var(--accent);
+            padding: 30px;
+            width: 85%;
+            max-width: 400px;
+            text-align: center;
+            z-index: 1000;
+            box-shadow: 0 0 100px #000;
+            border-radius: 15px;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-container">
+        <a href="radio.html" class="nav-btn">🔙 عودة للراديو</a>
+        <a href="final.html" class="nav-btn" style="background: var(--ink-color);">الرسالة الختامية 📩</a>
+    </div>
+
+    <div class="map-container">
+        <div class="map-background"></div>
+        <div class="map-content">
+            <h1>خريطة الوعود</h1>
+            <p style="font-style: italic; font-size: 1.3rem; color: #222;">"ست نقاط.. ست عهود.. ومستقبل واحد يجمعنا"</p>
+
+            <div class="map-point" id="p1" onclick="openPromise(1)">١</div>
+            <div class="map-point" id="p2" onclick="openPromise(2)">٢</div>
+            <div class="map-point" id="p3" onclick="openPromise(3)">٣</div>
+            <div class="map-point" id="p4" onclick="openPromise(4)">٤</div>
+            <div class="map-point" id="p5" onclick="openPromise(5)">٥</div>
+            <div class="map-point" id="p6" onclick="openPromise(6)">٦</div>
+        </div>
+    </div>
+
+    <div id="overlay" class="overlay" onclick="closePromise()"></div>
+    <div id="promiseBox" class="promise-box">
+        <h3 id="promiseTitle" style="color: var(--accent); font-size: 1.8rem; margin-top: 0;"></h3>
+        <p id="promiseText" style="font-size: 1.4rem; line-height: 1.8; color: var(--ink-color);"></p>
+        <button onclick="closePromise()" style="background: var(--ink-color); color: white; border: none; padding: 12px 25px; cursor: pointer; border-radius: 5px; font-weight: bold; margin-top: 15px;">أعدكِ بهذا يا هنا</button>
+    </div>
+
+    <script>
+        const promises = {
+            1: { title: "وعدُ اللقاء", text: "أعدكِ يا هنا أن يأتي اليوم الذي نطوي فيه بساط المسافات، لنلتقي دون خوفٍ أو قيود، ويصبح اللقاءُ واقعاً لا هروباً." },
+            2: { title: "وعدُ الأمان", text: "سأكون لكِ دائماً الحصن المنيع، والقلب الذي يملؤكِ بالسكينة كلما ضاقت بكِ الدنيا أو واجهتِ صعاب الأيام." },
+            3: { title: "وعدُ الصدق", text: "عهدي لكِ أن نظلَّ روحاً واحدة، يبنيها الصدقُ وتغذيها الثقة، بعيداً عن أعين المتطفلين وتحت سقف أحلامنا الخاصة." },
+            4: { title: "وعدُ السند", text: "أعدكِ أن يظلَّ يوسف هو الشخص الذي لا يخذلُكِ أبداً، والكتف الذي تسندين عليه رأسكِ كلما احتجتِ للراحة." },
+            5: { title: "وعدُ المستقبل", text: "كل مكانٍ رسمناهُ في خيالنا، وكلُّ حلمٍ حكيناهُ في صمتِ الليل، سنسعى لتحقيقه معاً يداً بيد حتى النهاية." },
+            6: { title: "وعدُ البقاء", text: "مهما تغيرت الظروف أو تعالت الجدران، أعدكِ أن يظلَّ اسمكِ محفوراً في قلبي، وأن نظلَّ معاً ضد كل من يحاول تفريقنا." }
+        };
+
+        function openPromise(id) {
+            document.getElementById('promiseTitle').innerText = promises[id].title;
+            document.getElementById('promiseText').innerText = promises[id].text;
+            document.getElementById('promiseBox').style.display = 'block';
+            document.getElementById('overlay').style.display = 'block';
+        }
+
+        function closePromise() {
+            document.getElementById('promiseBox').style.display = 'none';
+            document.getElementById('overlay').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

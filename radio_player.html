@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>بث مباشر | إذاعة هنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #1a1a1a; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; margin: 0; font-family: 'Amiri', serif; color: #c5a059; }
+        .back-btn { position: absolute; top: 20px; right: 20px; background: #c5a059; color: #3e2723; padding: 8px 15px; border-radius: 5px; text-decoration: none; font-weight: bold; font-family: sans-serif; font-size: 0.9rem; z-index: 100; }
+        .radio-frame { width: 480px; background: #5d4037; border-radius: 40px; padding: 30px; box-shadow: 0 20px 0 #3e2723, 0 40px 60px rgba(0,0,0,0.8); border: 10px solid #4e342e; text-align: center; position: relative; }
+        .lyrics-display { background: #8c9070; height: 250px; border: 6px solid #2b1d1a; border-radius: 5px; margin: 20px 10px; overflow: hidden; position: relative; box-shadow: inset 0 0 20px rgba(0,0,0,0.5); }
+        .lyric-scroll { position: absolute; width: 100%; top: 90px; transition: transform 0.6s ease-in-out; }
+        .lyric-line { font-size: 1.6rem; color: #2b1d1a; margin: 25px 0; opacity: 0.2; transition: all 0.4s; font-weight: bold; }
+        .lyric-line.active { opacity: 1; transform: scale(1.1); color: #000; }
+        audio { width: 100%; margin-top: 20px; }
+        
+        /* القلب الديجيتال */
+        #heart { display: none; font-size: 5rem; color: #b22222; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 50; animation: beat 0.8s infinite; text-shadow: 0 0 20px #ff0000; }
+        @keyframes beat { 0% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.2); } 100% { transform: translate(-50%, -50%) scale(1); } }
+    </style>
+</head>
+<body>
+    <a href="radio.html" class="back-btn">← عودة</a>
+    <div class="radio-frame">
+        <div id="heart">❤</div>
+        <div class="lyrics-display" id="screen">
+            <div class="lyric-scroll" id="lyricScroll">
+                <div class="lyric-line" id="l0">وإنتي جاية من الأرض</div>
+                <div class="lyric-line" id="l1">ولا جاية من السما</div>
+                <div class="lyric-line" id="l2">ده اللي زيك بيجي مرة</div>
+                <div class="lyric-line" id="l3">كل مية سنة</div>
+                <div class="lyric-line" id="l4">من نظرة رحت فيها</div>
+                <div class="lyric-line" id="l5">وإنتي برضه مش هنا</div>
+                <div class="lyric-line" id="l6">يا ويلي أنا..</div>
+                <div class="lyric-line" id="l7">كل حاجة نفسي فيها</div>
+                <div class="lyric-line" id="l8">في العيون دي شوفتها</div>
+                <div class="lyric-line" id="l9">كل حاجة جميلة</div>
+                <div class="lyric-line" id="l10">إنتي أجمل منها</div>
+                <div class="lyric-line" id="l11">أكثر واحدة في حياتي</div>
+                <div class="lyric-line" id="l12">أحس بيها وأحبها</div>
+                <div class="lyric-line" id="l13">يا روحي أنا..</div>
+                <div class="lyric-line" id="l14">وإنتي جاية من الأرض</div>
+                <div class="lyric-line" id="l15">ولا جاية من السما</div>
+                <div class="lyric-line" id="l16">ده اللي زيك بيجي مرة</div>
+                <div class="lyric-line" id="l17">كل مية سنة</div>
+                <div class="lyric-line" id="l18">من نظرة رحت فيها</div>
+                <div class="lyric-line" id="l19">وإنتي برضه مش هنا</div>
+                <div class="lyric-line" id="l20">يا ويلي أنا..</div>
+                <div class="lyric-line" id="l21">كل حاجة نفسي فيها</div>
+                <div class="lyric-line" id="l22">في العيون دي شوفتها</div>
+                <div class="lyric-line" id="l23">كل حاجة جميلة</div>
+                <div class="lyric-line" id="l24">إنتي أجمل منها</div>
+                <div class="lyric-line" id="l25">أكثر واحدة في حياتي</div>
+                <div class="lyric-line" id="l26">أحس بيها وأحبها</div>
+                <div class="lyric-line" id="l27">يا روحي أنا..</div>
+            </div>
+        </div>
+        <audio id="audioPlayer" controls><source src="music.mp3" type="audio/mpeg"></audio>
+    </div>
+    <script>
+        const audio = document.getElementById('audioPlayer');
+        const scroll = document.getElementById('lyricScroll');
+        const heart = document.getElementById('heart');
+        const screen = document.getElementById('screen');
+        
+        // توقيتات معدلة (زيادة 1.5 ثانية للتأخير)
+        const timeMap = [
+            2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.5, 16.5, 19.0, 21.0, 23.0, 25.5, 27.5, 30.0,
+            32.0, 34.0, 36.0, 38.0, 40.0, 42.0, 44.5, 46.5, 49.0, 51.0, 53.0, 55.5, 57.5, 60.0
+        ];
+
+        audio.ontimeupdate = function() {
+            const current = audio.currentTime;
+            timeMap.forEach((time, index) => {
+                if (current >= time) {
+                    scroll.style.transform = `translateY(-${index * 68}px)`;
+                    document.querySelectorAll('.lyric-line').forEach(l => l.classList.remove('active'));
+                    const activeLine = document.getElementById('l' + index);
+                    if(activeLine) activeLine.classList.add('active');
+                }
+            });
+            // إظهار القلب في النهاية
+            if (current > 62) {
+                scroll.style.display = 'none';
+                heart.style.display = 'block';
+            } else {
+                scroll.style.display = 'block';
+                heart.style.display = 'none';
+            }
+        };
+    </script>
+</body>
+</html>
